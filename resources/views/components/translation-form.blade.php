@@ -204,11 +204,11 @@
                         x-bind:class="activeLocale === @js($locale) ? 'opacity-100' : 'pointer-events-none opacity-0'"
                         class="absolute inset-y-0 right-0 flex items-center justify-end gap-1 transition"
                     >
-                        <button type="button" title="{{ __('Copy from default') }}" data-copy-from-default="{{ $locale }}" x-on:click="copyFromDefault(@js($locale))" class="rounded-md px-2.5 py-1.5 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20">
+                        <button type="button" title="{{ __('Copy from default') }}" data-copy-from-default="{{ $locale }}" x-on:click="copyFromDefault(@js($locale))" class="aura-radius-control px-2.5 py-1.5 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20">
                             {{ __('Copy') }}
                         </button>
 
-                        <button type="button" title="{{ __('Translate with AI') }}" data-ai-translate-button="{{ $locale }}" x-on:click="translateWithAi(@js($locale))" class="rounded-md px-2.5 py-1.5 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20">
+                        <button type="button" title="{{ __('Translate with AI') }}" data-ai-translate-button="{{ $locale }}" x-on:click="translateWithAi(@js($locale))" class="aura-radius-control px-2.5 py-1.5 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20">
                             {{ __('AI Translation') }}
                         </button>
                     </div>
@@ -224,7 +224,7 @@
                     </svg>
                 </span>
 
-                <div class="inline-flex rounded-md bg-gray-100 p-0.5 dark:bg-gray-800" role="tablist" aria-label="{{ __('Languages') }}">
+                <div class="inline-flex aura-radius-control bg-gray-100 p-0.5 dark:bg-gray-800" role="tablist" aria-label="{{ __('Languages') }}">
                 @foreach ($locales as $locale => $label)
                     <button
                         type="button"
@@ -233,7 +233,7 @@
                         x-on:click="activeLocale = @js($locale)"
                         x-bind:aria-selected="activeLocale === @js($locale)"
                         title="{{ $label }}"
-                        class="inline-flex h-7 min-w-9 items-center justify-center rounded px-2 text-xs font-semibold uppercase tracking-normal transition"
+                        class="inline-flex h-7 min-w-9 items-center justify-center aura-radius-control px-2 text-xs font-semibold uppercase tracking-normal transition"
                         x-bind:class="activeLocale === @js($locale)
                             ? 'bg-primary-600 text-white shadow-sm'
                             : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100'"
@@ -264,7 +264,7 @@
 
                 <div class="-mx-6 mt-4 max-h-[68vh] overflow-y-auto border-y border-gray-100 bg-white px-6 py-5 dark:border-gray-700 dark:bg-gray-900">
                     <template x-if="ai.error">
-                        <div class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300" data-ai-translation-error x-text="ai.error"></div>
+                        <div class="mb-5 aura-radius-control border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300" data-ai-translation-error x-text="ai.error"></div>
                     </template>
 
                     <template x-if="ai.loading">
@@ -287,7 +287,7 @@
                                             x-bind:rows="String(field.source || '').length > 140 ? 5 : 3"
                                             data-ai-source-string
                                             x-bind:aria-label="field.label + ' ' + @js(__('source'))"
-                                            class="block min-h-[4.5rem] w-full resize-y rounded-md border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm leading-relaxed text-gray-700 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-200 dark:focus:border-primary-500"
+                                            class="block min-h-[4.5rem] w-full resize-y aura-radius-control border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm leading-relaxed text-gray-700 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-200 dark:focus:border-primary-500"
                                         ></textarea>
                                     </div>
 
@@ -298,7 +298,7 @@
                                             x-bind:rows="String(field.target || '').length > 140 ? 5 : 3"
                                             data-ai-target-string
                                             x-bind:aria-label="field.label + ' ' + @js(__('translation'))"
-                                            class="block min-h-[4.5rem] w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-gray-900 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100 dark:focus:border-primary-500"
+                                            class="block min-h-[4.5rem] w-full resize-y aura-radius-control border border-gray-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-gray-900 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100 dark:focus:border-primary-500"
                                         ></textarea>
                                     </div>
                                 </div>
@@ -327,12 +327,12 @@
                         <div class="mt-3 grid gap-4 lg:grid-cols-2">
                             <div>
                                 <p class="mb-1.5 text-xs text-gray-500 dark:text-gray-400">{{ __('Sent') }}</p>
-                                <pre class="max-h-56 overflow-auto whitespace-pre-wrap rounded-md border border-gray-200 bg-gray-50 p-3 font-mono text-xs leading-5 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300" data-ai-json-sent x-text="formattedAiPayload()"></pre>
+                                <pre class="max-h-56 overflow-auto whitespace-pre-wrap aura-radius-control border border-gray-200 bg-gray-50 p-3 font-mono text-xs leading-5 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300" data-ai-json-sent x-text="formattedAiPayload()"></pre>
                             </div>
 
                             <div>
                                 <p class="mb-1.5 text-xs text-gray-500 dark:text-gray-400">{{ __('Received') }}</p>
-                                <pre class="max-h-56 overflow-auto whitespace-pre-wrap rounded-md border border-gray-200 bg-gray-50 p-3 font-mono text-xs leading-5 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300" data-ai-json-response x-text="formattedAiResponse()"></pre>
+                                <pre class="max-h-56 overflow-auto whitespace-pre-wrap aura-radius-control border border-gray-200 bg-gray-50 p-3 font-mono text-xs leading-5 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300" data-ai-json-response x-text="formattedAiResponse()"></pre>
                             </div>
                         </div>
                     </details>

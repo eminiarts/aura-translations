@@ -5,7 +5,7 @@
 @endphp
 
 <x-aura::fields.wrapper :field="$field" wire:ignore>
-    <div @if($field['disabled'] ?? false) class="rounded-md bg-gray-100 opacity-50 cursor-not-allowed" @endif>
+    <div @if($field['disabled'] ?? false) class="aura-radius-control bg-gray-100 opacity-50 cursor-not-allowed" @endif>
         <div @if($field['disabled'] ?? false) class="pointer-events-none" @endif>
             <div
                 id="{{ $editorId }}"
